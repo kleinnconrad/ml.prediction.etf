@@ -19,9 +19,10 @@ from typing import List, Optional, Sequence
 
 import pandas as pd
 
-from config import BATCH_RESULTS_PATH, load_settings, load_universe
+from config import BATCH_RESULTS_PATH, load_instrument_names, load_settings, load_universe
 from modeling import ModelResult, etf_prediction, run_pooled_model
 from prices import PricePanel, fetch_price_panel, load_price_panel, save_price_panel
+from readme_summary import update_readme
 from reporting import build_batch_report, configure_logging, write_json_atomic
 from uplift import archive_path, compact_report, evaluate_uplift, prune_history
 
@@ -36,7 +37,7 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
         argv (Optional[Sequence[str]]): Arguments (default: sys.argv[1:]).
 
     Returns:
-        argparse.Namespace: ticker, price_cache and output.
+        argparse.Namespace: ticker, price_cache, output and readme.
     """
     parser = argparse.ArgumentParser(description="Pooled cross-sectional ranking of the target ETFs.")
     parser.add_argument('--ticker', nargs='+', default=[],
@@ -46,6 +47,9 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser.add_argument('--output', type=Path, default=BATCH_RESULTS_PATH,
                         help=f"batch report file (default: {BATCH_RESULTS_PATH.relative_to(BATCH_RESULTS_PATH.parents[1])}); "
                              "the archive history/ and uplift_report.json are written next to it")
+    parser.add_argument('--readme', type=Path, default=None,
+                        help="README.md whose generated sections (Up ETFs, model validation) and lift charts "
+                             "are rewritten from the batch report; not updated without this option")
     return parser.parse_args(argv)
 
 
@@ -120,7 +124,8 @@ def write_history_and_uplift(report: dict, prices: PricePanel, directory: Path, 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     """
-    Runs the pooled model on the target ETFs and writes the batch report.
+    Runs the pooled model on the target ETFs and writes the batch report; with --readme,
+    it also rewrites the generated sections of the README.
 
     Args:
         argv (Optional[Sequence[str]]): Command line arguments.
@@ -141,6 +146,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     logger.info(f"Wrote {args.output}: {len(report['results'])} ETFs, {len(result.up_tickers)} Up "
                 f"(gate {'passed' if result.summary['gate']['passed'] else 'failed'}).")
     write_history_and_uplift(report, prices, args.output.parent, settings)
+    if args.readme is not None:
+        update_readme(args.readme, report, load_instrument_names())
     log_ticker_details(result, args.ticker)
     return 0
 

@@ -45,6 +45,7 @@ PINNED_MODEL_SETTINGS: Dict[str, Any] = {
     'ffill_limit_days': 5,
     'bootstrap_block_months': 6,
     'bootstrap_seed': 0,
+    'lift_groups': 10,
     'min_validation_auc_lower': 0.5,
     'market_index_ticker': 'MKT.DE',
     'macro_factor_tickers': TEST_FACTOR_TICKERS,
