@@ -77,13 +77,25 @@ def write_json_atomic(path: Path, data: Any) -> None:
         path (Path): Target file.
         data (Any): JSON-like structure.
     """
-    text = json.dumps(to_json_safe(data), indent=2, allow_nan=False)
+    write_text_atomic(path, json.dumps(to_json_safe(data), indent=2, allow_nan=False) + '\n')
+
+
+def write_text_atomic(path: Path, text: str) -> None:
+    """
+    Writes `text` to a temporary file and then replaces `path` atomically.
+
+    A failed write therefore never truncates an existing file.
+
+    Args:
+        path (Path): Target file; its folder is created if it is missing.
+        text (str): Content of the file.
+    """
     directory = Path(path).parent
     directory.mkdir(parents=True, exist_ok=True)
     fd, tmp_path = tempfile.mkstemp(dir=directory, suffix='.tmp')
     try:
         with os.fdopen(fd, 'w', encoding='utf-8') as handle:
-            handle.write(text + '\n')
+            handle.write(text)
         # mkstemp creates the file readable by its owner only; the reports are shared files
         os.chmod(tmp_path, 0o644)
         os.replace(tmp_path, path)

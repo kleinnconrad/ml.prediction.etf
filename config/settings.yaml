@@ -23,6 +23,7 @@ min_etfs_per_date: 30                # dates with fewer validation rows are left
 bootstrap_block_months: 6            # block length (consecutive month-ends) of the moving-block bootstrap
 bootstrap_replications: 2000         # bootstrap replications of the mean per-date AUC
 bootstrap_seed: 0                    # random seed of the bootstrap
+lift_groups: 10                      # score groups per test date in the validation's lift table (10 = deciles)
 min_validation_auc_lower: 0.5        # model gate: no ETF is Up unless the lower 95% CI bound of the validation AUC exceeds this value
 
 # Uplift of the published predictions (src/uplift.py): every batch run archives its report under artifacts/history
