@@ -1,4 +1,4 @@
-# ETF Predictor
+# ETF predictor
 [![Pipeline: 1. Update Seed](https://github.com/kleinnconrad/ml.prediction.etf/actions/workflows/update_etf_seed.yml/badge.svg?branch=main)](https://github.com/kleinnconrad/ml.prediction.etf/actions/workflows/update_etf_seed.yml)
 [![Pipeline: 2. Run Batch](https://github.com/kleinnconrad/ml.prediction.etf/actions/workflows/manual_batch.yml/badge.svg?branch=main)](https://github.com/kleinnconrad/ml.prediction.etf/actions/workflows/manual_batch.yml)
 [![Pipeline: 3. Quarterly Variable Review](https://github.com/kleinnconrad/ml.prediction.etf/actions/workflows/variable_review.yml/badge.svg?branch=main)](https://github.com/kleinnconrad/ml.prediction.etf/actions/workflows/variable_review.yml)
@@ -8,18 +8,18 @@ Every Saturday this project ranks about 170 ETFs listed on Xetra by how likely e
 
 [Dashboard](https://kleinnconrad.github.io/ml.prediction.etf/) | [Full documentation](docs/DOCUMENTATION.md) | [Changelog](CHANGELOG.md)
 
-## Table of Contents
-- [Current Up ETFs](#current-up-etfs)
-- [How It Works](#how-it-works)
-- [How Good Is the Model](#how-good-is-the-model)
-- [Running It](#running-it)
-- [Repository Layout](#repository-layout)
-- [Further Reading](#further-reading)
+## Table of contents
+- [Current up ETFs](#current-up-etfs)
+- [How it works](#how-it-works)
+- [How good is the model?](#how-good-is-the-model)
+- [Running it](#running-it)
+- [Repository layout](#repository-layout)
+- [Further reading](#further-reading)
 
-## Current Up ETFs
+## Current up ETFs
 
 <!-- BEGIN GENERATED: up-etfs -->
-17 ETFs are Up out of 173 ranked in the run of 2026-12-05 on the closing prices of 2026-12-04.
+17 ETFs are up out of 173 ranked in the run of 2026-12-05 on the closing prices of 2026-12-04.
 
 | Rank | ETF | Ticker | Close (EUR) |
 |---:|---|---|---:|
@@ -44,7 +44,7 @@ Every Saturday this project ranks about 170 ETFs listed on Xetra by how likely e
 
 The weekly batch run rewrites this table. ETFs that track the same index get nearly the same rank, so one exposure can appear more than once. The list is the output of a statistical model and not investment advice.
 
-## How It Works
+## How it works
 
 | Stage | What happens | Runs |
 |---|---|---|
@@ -55,7 +55,7 @@ The weekly batch run rewrites this table. ETFs that track the same index get nea
 
 An ETF counts as a gain if its close 126 trading days later is at least 10% above the close of the scoring day. All parameters are in `config/settings.yaml`.
 
-## How Good Is the Model
+## How good is the model?
 
 <!-- BEGIN GENERATED: model-metrics -->
 ![Share of ETFs per score group that gained at least 10% within 126 trading days](docs/charts/lift_hit_rate.svg)
@@ -71,7 +71,7 @@ Measured out of sample on 89 month-ends from 2019 to 2026. AUC of the ranking: 0
 
 The weekly batch run redraws the charts and rewrites the numbers as well. If the model had no skill, all bars would end at the dashed line; an AUC of 0.5 says the same. Much of the ranking is a ranking by volatility: the universe mixes equity, bond and money-market ETFs, and volatile ETFs reach a 10% gain more often. The numbers were measured on past data, on ETFs that still exist today and without trading costs.
 
-## Running It
+## Running it
 
 ```bash
 uv sync
@@ -83,7 +83,7 @@ uv run pytest                                           # offline unit tests
 
 The scheduled runs happen in GitHub Actions and commit their results, including the two generated sections above.
 
-## Repository Layout
+## Repository layout
 
 | Folder | Content |
 |---|---|
@@ -99,7 +99,7 @@ The scheduled runs happen in GitHub Actions and commit their results, including 
 | `utilities/` | Auxiliary tools such as the return on investment calculator. |
 | `index.html` | Dashboard of the latest batch report. |
 
-## Further Reading
+## Further reading
 
 The details are in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md):
 
