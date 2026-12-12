@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.2.0](https://github.com/kleinnconrad/ml.prediction.etf/compare/v2.1.0...v2.2.0) (2026-12-12)
+
+
+### Features
+
+* shorten the root README and generate its Up list and lift charts ([c998922](https://github.com/kleinnconrad/ml.prediction.etf/commit/c99892260d0825cdc8d6563f41524dd00ea10b8c))
+
+
+### Bug Fixes
+
+* start the hit-rate axis below the bulk of the score groups ([0bdb177](https://github.com/kleinnconrad/ml.prediction.etf/commit/0bdb177498fc0e2b79d5625304bbce415170742a))
+
 ## [2.1.0](https://github.com/kleinnconrad/ml.prediction.etf/compare/v2.0.0...v2.1.0) (2026-11-08)
 
 
