@@ -8,6 +8,7 @@
     .grid { stroke: #e7e7e7; stroke-width: 1; }
     .axis { stroke: #c2c2c2; stroke-width: 1; }
     .bar { fill: #257de0; }
+    .stub { fill: #257de0; opacity: 0.35; }
     .reference { stroke: #666666; stroke-width: 1.5; stroke-dasharray: 6 4; }
     @media (prefers-color-scheme: dark) {
       .surface { fill: #191919; }
@@ -16,6 +17,7 @@
       .grid { stroke: #303030; }
       .axis { stroke: #474747; }
       .bar { fill: #338ced; }
+      .stub { fill: #338ced; }
       .reference { stroke: #9c9c9c; }
     }
 </style>

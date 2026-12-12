@@ -4,6 +4,7 @@ group and a dashed reference line for all ranked ETFs. The charts are plain SVG 
 so no plotting library is needed.
 """
 import math
+import statistics
 from typing import List, Sequence
 from xml.sax.saxutils import escape
 
@@ -12,6 +13,8 @@ WIDTH, HEIGHT = 760, 360
 MARGIN_LEFT, MARGIN_RIGHT, MARGIN_TOP, MARGIN_BOTTOM = 62, 128, 62, 58
 BAR_WIDTH = 24
 BAR_RADIUS = 4
+STUB_HEIGHT = 8          # height of the pale bar of a value below the axis start
+OUTLIER_FENCE = 1.5      # a value this many interquartile ranges below the first quartile is a low outlier
 TARGET_TICKS = 5
 
 # Colors on the light and on the dark surface (the page's color scheme selects the set)
@@ -23,6 +26,7 @@ STYLE = """
     .grid { stroke: #e7e7e7; stroke-width: 1; }
     .axis { stroke: #c2c2c2; stroke-width: 1; }
     .bar { fill: #257de0; }
+    .stub { fill: #257de0; opacity: 0.35; }
     .reference { stroke: #666666; stroke-width: 1.5; stroke-dasharray: 6 4; }
     @media (prefers-color-scheme: dark) {
       .surface { fill: #191919; }
@@ -31,6 +35,7 @@ STYLE = """
       .grid { stroke: #303030; }
       .axis { stroke: #474747; }
       .bar { fill: #338ced; }
+      .stub { fill: #338ced; }
       .reference { stroke: #9c9c9c; }
     }
 """
@@ -63,12 +68,35 @@ def axis_ticks(low: float, high: float, include_zero: bool) -> List[float]:
     return [round(index * step, 10) for index in range(first, last + 1)]
 
 
+def lowest_regular_value(values: Sequence[float]) -> float:
+    """
+    Returns the smallest value that is not a low outlier.
+
+    A value is a low outlier if it lies more than OUTLIER_FENCE interquartile ranges
+    below the first quartile (Tukey's rule). With fewer than four values, or without
+    such a value, this is the minimum.
+
+    Args:
+        values (Sequence[float]): The values.
+
+    Returns:
+        float: The smallest value at or above the fence.
+    """
+    if len(values) < 4:
+        return min(values)
+    first, _, third = statistics.quantiles(values, n=4, method='inclusive')
+    fence = first - OUTLIER_FENCE * (third - first)
+    return min(value for value in values if value >= fence)
+
+
 def bar_axis_ticks(values: Sequence[float], reference: float, include_zero: bool) -> List[float]:
     """
     Returns the y-axis ticks of a bar chart of `values` with a reference line.
 
-    Without `include_zero` the axis starts at a tick below the smallest value, so that
-    the shortest bar keeps a visible height.
+    Without `include_zero` the axis starts at a tick below the smallest regular value
+    (see `lowest_regular_value()`), so that the differences between the bars take up
+    the chart. A low outlier then lies below the axis start; `render_bar_chart()` draws
+    it as a pale stub with its value.
 
     Args:
         values (Sequence[float]): Bar values.
@@ -79,9 +107,12 @@ def bar_axis_ticks(values: Sequence[float], reference: float, include_zero: bool
         List[float]: The ticks from the lower to the upper end of the axis.
     """
     shown = list(values) + [reference]
-    ticks = axis_ticks(min(shown), max(shown), include_zero)
-    if not include_zero and ticks[0] >= min(shown):
+    low = min(shown) if include_zero else min(lowest_regular_value(list(values)), reference)
+    ticks = axis_ticks(low, max(shown), include_zero)
+    if not include_zero and ticks[0] >= low:
         ticks.insert(0, round(2 * ticks[0] - ticks[1], 10))
+    if not include_zero and ticks[0] < 0 <= min(shown):
+        ticks = [tick for tick in ticks if tick >= 0]
     return ticks
 
 
@@ -106,7 +137,8 @@ def render_bar_chart(title: str, y_label: str, x_label: str, labels: Sequence[st
     plot. The first and the last bar carry their value as text, the other values are read
     from the axis. The reference line ends in its name and value. With `include_zero`
     the bars grow from zero (downwards for negative values), otherwise from the lower end
-    of the axis.
+    of the axis; a value below that end is drawn as a short, pale bar labeled with its
+    value and "below axis".
 
     Args:
         title (str): Chart title.
@@ -159,12 +191,23 @@ def render_bar_chart(title: str, y_label: str, x_label: str, labels: Sequence[st
                  f'transform="rotate(-90 16 {middle_y})">{escape(y_label)}</text>')
 
     base_y = y_of(baseline)
+    below_axis = [index for index, value in enumerate(values) if value < lower]
     for index, value in enumerate(values):
-        parts.append(f'<path class="bar" d="{_bar_path(x_of(index), base_y, y_of(value))}"/>')
-    for index in (0, len(values) - 1):
+        if index in below_axis:
+            parts.append(f'<path class="stub" d="{_bar_path(x_of(index), base_y, base_y - STUB_HEIGHT)}"/>')
+        else:
+            parts.append(f'<path class="bar" d="{_bar_path(x_of(index), base_y, y_of(value))}"/>')
+    for index in sorted({0, len(values) - 1, *below_axis}):
+        x = x_of(index)
+        if index in below_axis:
+            parts.append(f'<text class="ink" x="{x}" y="{base_y - STUB_HEIGHT - 21}" font-size="11" '
+                         f'font-weight="600" text-anchor="middle">{values[index]:.1f}{escape(unit)}</text>')
+            parts.append(f'<text class="ink2" x="{x}" y="{base_y - STUB_HEIGHT - 8}" font-size="10" '
+                         f'text-anchor="middle">below axis</text>')
+            continue
         value_y = y_of(values[index])
         label_y = value_y - 7 if values[index] >= baseline else value_y + 15
-        parts.append(f'<text class="ink" x="{x_of(index)}" y="{label_y}" font-size="11" font-weight="600" '
+        parts.append(f'<text class="ink" x="{x}" y="{label_y}" font-size="11" font-weight="600" '
                      f'text-anchor="middle">{values[index]:.1f}{escape(unit)}</text>')
 
     reference_y = y_of(reference)

@@ -60,7 +60,7 @@ An ETF counts as a gain if its close 126 trading days later is at least 10% abov
 <!-- BEGIN GENERATED: model-metrics -->
 ![Share of ETFs per score group that gained at least 10% within 126 trading days](docs/charts/lift_hit_rate.svg)
 
-The ETFs of every test date are split into 10 groups of equal size by their model score. In the top group, 45.8% of the ETFs gained at least 10% within 126 trading days. In the bottom group it was 5.4%, and among all ranked ETFs 34.6% (the dashed line).
+The ETFs of every test date are split into 10 groups of equal size by their model score. In the top group, 45.8% of the ETFs gained at least 10% within 126 trading days. In the bottom group it was 5.4%, and among all ranked ETFs 34.6% (the dashed line). The axis starts at 25%, not at zero, to make the differences between the groups visible. Group 10 lies below that start and is drawn as a short, pale bar with its value.
 
 ![Mean return per score group over the next 126 trading days](docs/charts/lift_mean_return.svg)
 

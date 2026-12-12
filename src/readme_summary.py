@@ -219,6 +219,14 @@ def render_model_metrics(report: Dict[str, Any]) -> str:
         axis_start = bar_axis_ticks(hit_rates, 100 * base_rate, include_zero=False)[0]
         axis_note = (f" The axis starts at {axis_start:g}%, not at zero, to make the differences between the "
                      f"groups visible." if axis_start > 0 else "")
+        below = [str(g['group']) for g, rate in zip(groups, hit_rates) if rate < axis_start]
+        if below:
+            if len(below) == 1:
+                axis_note += (f" Group {below[0]} lies below that start and is drawn as a short, pale bar "
+                              f"with its value.")
+            else:
+                axis_note += (f" Groups {', '.join(below)} lie below that start and are drawn as short, pale "
+                              f"bars with their values.")
         return "\n".join([
             f"![Share of ETFs per score group that gained at least {threshold} within {horizon} trading days]"
             f"({CHART_DIR}/{HIT_RATE_CHART})",

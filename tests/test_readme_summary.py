@@ -14,7 +14,7 @@ import pytest
 import main
 from config import load_instrument_names
 from conftest import ohlc_panel
-from lift_chart import axis_ticks, bar_axis_ticks
+from lift_chart import axis_ticks, bar_axis_ticks, lowest_regular_value
 from prices import save_price_panel
 from readme_summary import (CHART_DIR, HIT_RATE_CHART, MODEL_METRICS_BLOCK, RETURN_CHART, UP_ETFS_BLOCK,
                             block_markers, render_lift_charts, render_model_metrics, render_up_etfs,
@@ -146,6 +146,35 @@ def test_axis_ticks_enclose_the_values_with_round_steps() -> None:
     # A bar chart that does not start at zero keeps a tick below its smallest bar
     assert bar_axis_ticks([25.0, 40.0], 32.0, include_zero=False) == [20, 25, 30, 35, 40]
     assert bar_axis_ticks([1.0, 10.0], 4.0, include_zero=True) == [0, 2, 4, 6, 8, 10]
+    # A group far below the others does not pull the axis down to zero
+    outlier = [45.8, 43.0, 38.7, 36.0, 34.8, 34.8, 38.5, 39.2, 29.7, 5.4]
+    assert lowest_regular_value(outlier) == 29.7
+    assert bar_axis_ticks(outlier, 34.6, include_zero=False) == [25, 30, 35, 40, 45, 50]
+    assert bar_axis_ticks(outlier, 34.6, include_zero=True) == [0, 10, 20, 30, 40, 50]
+    regular = [40.0, 37.4, 35.8, 34.3, 33.2, 31.6, 30.4, 28.7, 29.7, 24.7]
+    assert lowest_regular_value(regular) == 24.7
+    assert lowest_regular_value([5.4, 30.0, 40.0]) == 5.4    # fewer than four values: the minimum
+    # Small values keep a non-negative axis
+    assert bar_axis_ticks([3.0, 12.0, 8.0, 9.0], 6.0, include_zero=False) == [2, 4, 6, 8, 10, 12]
+
+
+def test_a_group_far_below_the_others_is_drawn_as_a_marked_stub() -> None:
+    report = _report(groups=True)
+    rates = [0.458, 0.430, 0.387, 0.360, 0.348, 0.348, 0.385, 0.392, 0.297, 0.054]
+    report['model']['validation']['score_groups'] = [
+        {'group': index + 1, 'n': 300, 'hit_rate': rate, 'lift': 1.0, 'mean_fwd': 0.05}
+        for index, rate in enumerate(rates)]
+    hit = render_lift_charts(report)[HIT_RATE_CHART]
+    ElementTree.fromstring(hit)
+    assert hit.count('<path class="bar"') == 9 and hit.count('<path class="stub"') == 1
+    assert '>45.8%</text>' in hit and '>5.4%</text>' in hit and '>below axis</text>' in hit
+    assert '>25%</text>' in hit and '>0%</text>' not in hit and '>20%</text>' not in hit
+    metrics = render_model_metrics(report)
+    assert ('The axis starts at 25%, not at zero, to make the differences between the groups visible. Group 10 '
+            'lies below that start and is drawn as a short, pale bar with its value.') in metrics
+    report['model']['validation']['score_groups'][-2]['hit_rate'] = 0.06
+    assert ('Groups 9, 10 lie below that start and are drawn as short, pale bars with their values.'
+            ) in render_model_metrics(report)
 
 
 def test_only_the_text_between_the_markers_is_replaced() -> None:
