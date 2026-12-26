@@ -19,27 +19,27 @@ Every Saturday this project ranks about 170 ETFs listed on Xetra by how likely e
 ## Current up ETFs
 
 <!-- BEGIN GENERATED: up-etfs -->
-17 ETFs are Up out of 172 ranked in the run of 2026-12-19 on the closing prices of 2026-12-18.
+17 ETFs are Up out of 173 ranked in the run of 2026-12-26 on the closing prices of 2026-12-23.
 
 | Rank | ETF | Ticker | Close (EUR) |
 |---:|---|---|---:|
-| 1 | UBS(I)-S.G.P.G.M.U.E.DLD | UBUD.DE | 43.57 |
-| 2 | ISV-GOLD.PROD.U.ETF DLA | IS0E.DE | 33.80 |
-| 3 | VANECK GOLD MINERS UC.ETF | G2X.DE | 81.03 |
-| 4 | AMUNDI MSCI USA DLY2XLEV | 18MF.DE | 31.38 |
-| 5 | VANECK J. GOLD MIN.UC.ETF | G2XJ.DE | 79.82 |
-| 6 | XTR.MSCI KOREA 1C | DBX8.DE | 169.70 |
-| 7 | ISHS-MSCI KOREA DL D | IQQK.DE | 95.72 |
-| 8 | ISHS-MSCI TAIWAN DL D | IQQT.DE | 152.22 |
-| 9 | ISHSV-S+P500ENER.SECT.DLA | QDVF.DE | 11.58 |
-| 10 | X(IE)-MSCI WO.IN.TE. 1CDL | XDWT.DE | 118.06 |
-| 11 | MUL AMUN W INFTEC ETF ACC | LYPG.DE | 1124.80 |
-| 12 | ISHS IV-AUTO.+ROBOTIC.ETF | 2B76.DE | 17.21 |
-| 13 | ISHSV-S+500INF.T.SECT.DLA | QDVE.DE | 41.74 |
-| 14 | XTR.MSCI BRAZIL 1C | XMBR.DE | 52.55 |
-| 15 | ISHSV-MSCI POLAND DL ACC | IBCJ.DE | 34.72 |
-| 16 | IS MSCI AC FEXJ.U.ETF DLD | IQQF.DE | 73.65 |
-| 17 | XTR.NIKKEI 225 1D | XDJP.DE | 36.30 |
+| 1 | XTR.MSCI TAIWAN 1C | DBX5.DE | 108.64 |
+| 2 | UBS(I)-S.G.P.G.M.U.E.DLD | UBUD.DE | 43.35 |
+| 3 | ISV-GOLD.PROD.U.ETF DLA | IS0E.DE | 33.95 |
+| 4 | AMUNDI MSCI USA DLY2XLEV | 18MF.DE | 33.06 |
+| 5 | VANECK GOLD MINERS UC.ETF | G2X.DE | 81.80 |
+| 6 | ISHSV-S+P500ENER.SECT.DLA | QDVF.DE | 12.33 |
+| 7 | ISHS-MSCI TAIWAN DL D | IQQT.DE | 142.52 |
+| 8 | ISHS-MSCI KOREA DL D | IQQK.DE | 95.48 |
+| 9 | XTR.MSCI KOREA 1C | DBX8.DE | 169.04 |
+| 10 | X(IE)-MSCI WO.ENERGY 1CDL | XDW0.DE | 70.08 |
+| 11 | VANECK J. GOLD MIN.UC.ETF | G2XJ.DE | 80.07 |
+| 12 | XTR.MSCI BRAZIL 1C | XMBR.DE | 54.18 |
+| 13 | X(IE)-MSCI WO.IN.TE. 1CDL | XDWT.DE | 119.88 |
+| 14 | ISHSV-S+500INF.T.SECT.DLA | QDVE.DE | 42.47 |
+| 15 | ISHS IV-AUTO.+ROBOTIC.ETF | 2B76.DE | 17.13 |
+| 16 | MUL AMUN W INFTEC ETF ACC | LYPG.DE | 1141.80 |
+| 17 | XTR.S+P 500 2X L.D.S. 1C | DBPG.DE | 302.30 |
 <!-- END GENERATED: up-etfs -->
 
 The weekly batch run rewrites this table. ETFs that track the same index get nearly the same rank, so one exposure can appear more than once. The list is the output of a statistical model and not investment advice.
@@ -60,13 +60,13 @@ An ETF counts as a gain if its close 126 trading days later is at least 10% abov
 <!-- BEGIN GENERATED: model-metrics -->
 ![Share of ETFs per score group that gained at least 10% within 126 trading days](docs/charts/lift_hit_rate.svg)
 
-The ETFs of every test date are split into 10 groups of equal size by their model score. In the top group, 45.4% of the ETFs gained at least 10% within 126 trading days. In the bottom group it was 5.0%, and among all ranked ETFs 34.3% (the dashed line). The axis starts at 30%, not at zero, to make the differences between the groups visible. Group 10 lies below that start and is drawn as a short, pale bar with its value.
+The ETFs of every test date are split into 10 groups of equal size by their model score. In the top group, 45.0% of the ETFs gained at least 10% within 126 trading days. In the bottom group it was 6.6%, and among all ranked ETFs 34.5% (the dashed line). The axis starts at 30%, not at zero, to make the differences between the groups visible. Group 10 lies below that start and is drawn as a short, pale bar with its value.
 
 ![Mean return per score group over the next 126 trading days](docs/charts/lift_mean_return.svg)
 
-The mean return over those 126 trading days was 8.9% in the top group, 1.2% in the bottom group and 6.2% for all ranked ETFs. Without 2025, the best year of the top group, its mean return was 6.8%, against 5.4% for all ranked ETFs.
+The mean return over those 126 trading days was 8.5% in the top group, 1.4% in the bottom group and 6.2% for all ranked ETFs. Without 2025, the best year of the top group, its mean return was 6.8%, against 5.4% for all ranked ETFs.
 
-Measured out of sample on 89 month-ends from 2019 to 2026. AUC of the ranking: 0.669 (95% interval 0.643 to 0.714). Model gate: passed. Recomputed in the run of 2026-12-19.
+Measured out of sample on 89 month-ends from 2019 to 2026. AUC of the ranking: 0.666 (95% interval 0.639 to 0.713). Model gate: passed. Recomputed in the run of 2026-12-26.
 <!-- END GENERATED: model-metrics -->
 
 The weekly batch run redraws the charts and rewrites the numbers as well. If the model had no skill, all bars would end at the dashed line; an AUC of 0.5 says the same. Much of the ranking is a ranking by volatility: the universe mixes equity, bond and money-market ETFs, and volatile ETFs reach a 10% gain more often. The numbers were measured on past data, on ETFs that still exist today and without trading costs.

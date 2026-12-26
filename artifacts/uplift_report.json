@@ -1,5 +1,5 @@
 {
-  "generated_for": "2026-12-19",
+  "generated_for": "2026-12-26",
   "lookback_days": {
     "1m": 30,
     "3m": 90,
@@ -8,23 +8,23 @@
   "tolerance_days": 15,
   "horizons": {
     "1m": {
-      "report_date": "2026-11-21",
-      "scoring_date": "2026-11-20",
+      "report_date": "2026-11-28",
+      "scoring_date": "2026-11-27",
       "gate_passed": true,
-      "start": "2026-11-23",
-      "end": "2026-12-18",
-      "days": 25,
+      "start": "2026-11-30",
+      "end": "2026-12-23",
+      "days": 23,
       "metrics": {
-        "baseline": 0.012164514624212626,
-        "Up": 0.0292151155749867,
-        "Not Up": 0.01060354411463472
+        "baseline": 0.1217683937953646,
+        "Up": 1.3513951819082204,
+        "Not Up": 0.012281077045589794
       },
       "counts": {
-        "baseline": 155,
+        "baseline": 159,
         "Up": 13,
-        "Not Up": 142
+        "Not Up": 146
       },
-      "n_ranked_without_prices": 8
+      "n_ranked_without_prices": 11
     },
     "3m": null,
     "6m": null
